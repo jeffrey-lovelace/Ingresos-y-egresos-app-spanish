@@ -1,0 +1,106 @@
+:root {
+  color-scheme: light;
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: #f9f9f7;
+  overflow-x: hidden;
+  overscroll-behavior-y: none;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+/* ---------- Responsive layout ---------- */
+/* On wide screens, some sections switch from one column to two,
+   to use the space instead of leaving a narrow strip. */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.grid-2 > * {
+  min-width: 0;
+}
+
+@media (min-width: 860px) {
+  .grid-2 {
+    grid-template-columns: minmax(280px, 380px) 1fr;
+  }
+  .grid-2--gastos {
+    grid-template-columns: minmax(320px, 400px) 1fr;
+  }
+  .full-span {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Navigation: top menu on desktop, bottom bar on mobile ---------- */
+.top-nav {
+  display: none;
+}
+.bottom-nav {
+  display: flex;
+}
+.page-content {
+  padding-bottom: 128px;
+}
+
+@media (min-width: 700px) {
+  .top-nav {
+    display: flex;
+  }
+  .bottom-nav {
+    display: none;
+  }
+  .page-content {
+    padding-bottom: 60px;
+  }
+}
+
+/* ---------- Floating add-expense button ---------- */
+.fab-agregar {
+  position: fixed;
+  right: 20px;
+  bottom: calc(96px + env(safe-area-inset-bottom));
+  z-index: 9;
+}
+
+@media (min-width: 700px) {
+  .fab-agregar {
+    bottom: 28px;
+  }
+}
+
+/* ---------- "Undo" toast when deleting an expense ---------- */
+.toast-deshacer {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(96px + env(safe-area-inset-bottom));
+  z-index: 11;
+}
+
+@media (min-width: 700px) {
+  .toast-deshacer {
+    bottom: 28px;
+  }
+}
