@@ -45,7 +45,7 @@ select {
   .grid-2 {
     grid-template-columns: minmax(280px, 380px) 1fr;
   }
-  .grid-2--gastos {
+  .grid-2--expenses {
     grid-template-columns: minmax(320px, 400px) 1fr;
   }
   .full-span {
@@ -77,7 +77,7 @@ select {
 }
 
 /* ---------- Floating add-expense button ---------- */
-.fab-agregar {
+.fab-add {
   position: fixed;
   right: 20px;
   bottom: calc(96px + env(safe-area-inset-bottom));
@@ -85,13 +85,13 @@ select {
 }
 
 @media (min-width: 700px) {
-  .fab-agregar {
+  .fab-add {
     bottom: 28px;
   }
 }
 
 /* ---------- "Undo" toast when deleting an expense ---------- */
-.toast-deshacer {
+.undo-toast {
   position: fixed;
   left: 50%;
   transform: translateX(-50%);
@@ -100,7 +100,7 @@ select {
 }
 
 @media (min-width: 700px) {
-  .toast-deshacer {
+  .undo-toast {
     bottom: 28px;
   }
 }

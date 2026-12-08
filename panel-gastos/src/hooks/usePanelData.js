@@ -15,7 +15,8 @@ export function usePanelData() {
   const [saved] = useState(loadSavedData);
   const detected = detectLocalCurrency();
 
-  const [expenses, setExpenses] = useState(() => saved.expenses ?? []);
+  // Recurring expenses get this month's installment when the app loads
+  const [expenses, setExpenses] = useState(() => addRecurringInstallments(saved.expenses ?? [], currentMonth()));
   const [categories, setCategories] = useState(() => saved.categories ?? DEFAULT_CATEGORIES);
   const [rateStr, setRateStr] = useState(() => saved.rateStr ?? "");
   const [localCurrency, setLocalCurrency] = useState(() => saved.localCurrency ?? detected);
@@ -35,11 +36,6 @@ export function usePanelData() {
   useEffect(() => {
     document.documentElement.style.colorScheme = darkMode ? "dark" : "light";
   }, [darkMode]);
-
-  // Create this month's installment of each recurring expense, once on load
-  useEffect(() => {
-    setExpenses((list) => addRecurringInstallments(list, currentMonth()));
-  }, []);
 
   /** Applies a newly detected local currency and re-derives the dependent defaults. */
   const applyDetectedCurrency = useCallback((local) => {
